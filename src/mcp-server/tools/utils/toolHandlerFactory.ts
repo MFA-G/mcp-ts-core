@@ -239,7 +239,7 @@ function renderEnrichmentTrailer(
         lines.push(`**${cfg?.label ?? key}:** ${formatEnrichmentScalar(value)}`);
     }
   }
-  return lines.length > 0 ? [{ type: 'text', text: lines.join('\n') }] : [];
+  return lines.length > 0 ? [{ type: 'text', text: `\n\n${lines.join('\n')}` }] : [];
 }
 
 /**

@@ -195,6 +195,7 @@ describe('enrichment block', () => {
       const domain = (result.content![0] as { text: string }).text;
       expect(JSON.parse(domain)).toEqual({ items: [] }); // domain payload only — no enrichment in the JSON
       const trailer = lastText(result.content);
+      expect(trailer.startsWith('\n\n')).toBe(true);
       expect(trailer).toContain('effectiveQuery');
       expect(trailer).toContain('No matches for "widget".');
     });
